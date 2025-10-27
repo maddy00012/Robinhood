@@ -3,454 +3,553 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Robin Hood</title>
+    <title>Robinhood</title>
     <style>
+      .container {
+        width: 960px;
+        margin: 0 auto; 
+      }
+
+      .left-column {
+        float: left;
+        width: 60%;
+      }
+
+      .right-column {
+        float: left;
+        width: 40%;
+      }
+
+      @media (max-width: 600px) {
+
+        .container {
+          width: 100%; 
+        }
+
+        .left-column,
+        .right-column {
+          float: none;
+          width: 100%;
+        }
+
+        h1 {
+          font-size: 24px; 
+        }
+
+        .desktop-only-image {
+          display: none; 
+        }
+      }
+      .flex-container {
+        display: flex;
+        flex-direction: row;
+      }
+
+      @media (max-width: 600px) {
+        .flex-container {
+          flex-direction: column;
+        }
+      }
+
       * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-html,
-body {
-  max-width: 100%;
-  overflow-x: hidden;
-  scroll-behavior: smooth;
-  font-family: 'Poppins', sans-serif;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
+      html,
+      body {
+        max-width: 100%;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+        font-family: 'Poppins', sans-serif;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
 
-html::-webkit-scrollbar,
-body::-webkit-scrollbar {
-  display: none;
-}
+      html::-webkit-scrollbar,
+      body::-webkit-scrollbar {
+        display: none;
+      }
 
-.site-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  border-bottom: 1px solid rgb(150, 150, 150);
-  background-color: #000;
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  padding: 10px 2rem; 
-}
+      .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        border-bottom: 1px solid rgb(150, 150, 150);
+        background-color: #000;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        padding: 10px 2rem;
+        min-height: 61px;
+      }
 
-.nav-logo {
-  height: 40px;
-  width: auto;
-}
+      .nav-logo {
+        height: 40px;
+        width: auto;
+      }
 
-.nav-links {
-  display: flex;
-  align-items: center;
-  margin-left: 2rem;
-}
+      .nav-links {
+        display: flex;
+        align-items: center;
+        margin-left: 2rem;
+      }
 
-.nav-auth {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-}
+      .nav-auth {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+      }
 
-.nav-select {
-  background-color: transparent;
-  color: white;
-  padding: 15px 15px;
-  font-weight: 500;
-  font-size: 15px;
-  border: none;
-  justify-content: center;
-}
+      .nav-select {
+        background-color: transparent;
+        color: white;
+        padding: 15px 15px;
+        font-weight: 500;
+        font-size: 15px;
+        border: none;
+        justify-content: center;
+      }
 
-.nav-select:hover {
-  color: #ccff00;
-  background-color: #000;
-}
+      .nav-select:hover {
+        color: #ccff00;
+        background-color: #000;
+      }
 
-.nav-link-item {
-  color: white;
-  text-decoration: none;
-  margin: 0 15px;
-  font-size: 18px;
-  font-weight: 500;
-}
+      .nav-link-item {
+        color: white;
+        text-decoration: none;
+        margin: 0 15px;
+        font-size: 18px;
+        font-weight: 500;
+      }
 
-.nav-link-item:hover {
-  color: #ccff00;
-}
+      .nav-link-item:hover {
+        color: #ccff00;
+      }
 
-.btn {
-  padding: 12px 15px;
-  border-radius: 30px;
-  font-weight: 500;
-  text-decoration: none;
-  font-size: 15px;
-  border: none;
-  cursor: pointer;
-}
+      .btn {
+        padding: 12px 15px;
+        border-radius: 30px;
+        font-weight: 500;
+        text-decoration: none;
+        font-size: 15px;
+        border: none;
+        cursor: pointer;
+      }
 
-.btn-signup {
-  background-color: #ccff00;
-  color: #000;
-  font-weight: 300;
-}
+      .btn-signup {
+        background-color: #ccff00;
+        color: #000;
+        font-weight: 300;
+      }
 
-.btn-signup:hover {
-  background-color: #ccff00be;
-}
+      .btn-signup:hover {
+        background-color: #ccff00be;
+      }
 
-.btn-login {
-  background-color: black;
-  color: #ccff00;
-  border: 1px solid #ccff00;
-}
+      .btn-login {
+        background-color: black;
+        color: #ccff00;
+        border: 1px solid #ccff00;
+      }
 
-.btn-login:hover {
-  color: #ccff00a1;
-  border: 1px solid #ccff00a0;
-}
+      .btn-login:hover {
+        color: #ccff00a1;
+        border: 1px solid #ccff00a0;
+      }
 
-.btn-promo-gold {
-  background-color: white;
-  color: black;
-  padding: 15px 32px;
-  border-radius: 30px;
-  font-weight: 500;
-  text-decoration: none;
-  font-size: 20px;
-}
+      .btn-promo-gold {
+        background-color: white;
+        color: black;
+        padding: 15px 32px;
+        border-radius: 30px;
+        font-weight: 500;
+        text-decoration: none;
+        font-size: 20px;
+      }
 
-.btn-promo-gold:hover {
-  background-color: #d1d1d1;
-}
+      .btn-promo-gold:hover {
+        background-color: #d1d1d1;
+      }
 
-.btn-primary {
-  background-color: #ccff00;
-  color: black;
-  padding: 15px 40px;
-  border: none;
-  border-radius: 30px;
-  font-size: 18px;
-  cursor: pointer;
-  left: 10px;
-}
+      .btn-primary {
+        background-color: #ccff00;
+        color: black;
+        padding: 15px 40px;
+        border: none;
+        border-radius: 30px;
+        font-size: 18px;
+        cursor: pointer;
+        left: 10px;
+      }
 
-.btn-primary:hover {
-  background-color: #ccff00db;
-}
+      .btn-primary:hover {
+        background-color: #ccff00db;
+      }
 
-.btn-dark {
-  background-color: #000;
-  color: white;
-  padding: 15px 40px;
-  border: none;
-  border-radius: 30px;
-  font-size: 18px;
-  cursor: pointer;
-}
+      .btn-dark {
+        background-color: #000;
+        color: white;
+        padding: 15px 40px;
+        border: none;
+        border-radius: 30px;
+        font-size: 18px;
+        cursor: pointer;
+      }
 
-.btn-dark:hover {
-  background-color: #262626;
-}
+      .btn-dark:hover {
+        background-color: #262626;
+      }
 
-.btn-outline-light {
-  background-color: transparent;
-  color: #fff;
-  border: 1.5px solid #fff;
-  border-radius: 25px;
-  padding: 10px 25px;
-  cursor: pointer;
-  font-size: 0.95rem;
-}
+      .btn-outline-light {
+        background-color: transparent;
+        color: #fff;
+        border: 1.5px solid #fff;
+        border-radius: 25px;
+        padding: 10px 25px;
+        cursor: pointer;
+        font-size: 0.95rem;
+      }
 
-.btn-outline-light:hover {
-  border-color: #ccc;
-  color: #ccc;
-}
+      .btn-outline-light:hover {
+        border-color: #ccc;
+        color: #ccc;
+      }
 
-.text-white { color: #fff; }
-.text-black { color: #000; }
-.text-green { color: #ccff00; }
+      .text-white {
+        color: #fff;
+      }
+      .text-black {
+        color: #000;
+      }
+      .text-green {
+        color: #ccff00;
+      }
 
-.indent-left {
-  margin-left: 45px;
-}
+      .indent-left {
+        margin-left: 45px;
+      }
 
-.promo-date {
-  font-size: 18px;
-  color: rgb(126, 126, 126);
-  margin-bottom: 20px;
-}
+      .promo-date {
+        font-size: 18px;
+        color: rgb(126, 126, 126);
+        margin-bottom: 20px;
+      }
 
-.promo-headline {
-  font-size: 3.5rem;
-  line-height: 1.2;
-  margin: 0 0 20px 0;
-  font-weight: 700;
-  font-family: 'Times New Roman', Times, serif;
-}
+      .promo-headline {
+        font-size: 3.5rem;
+        line-height: 1.2;
+        margin: 0 0 20px 0;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+      }
 
-.promo-desc {
-  font-size: 15px;
-  color: white;
-  margin-bottom: 20px;
-  line-height: 1.4;
-}
+      .promo-desc {
+        font-size: 15px;
+        color: white;
+        margin-bottom: 20px;
+        line-height: 1.4;
+      }
 
-.feature-headline {
-  font-size: 2.5rem;
-  line-height: 1.2;
-  margin-bottom: 20px;
-  font-weight: 700;
-}
+      .feature-headline {
+        font-size: 2.5rem;
+        line-height: 1.2;
+        margin-bottom: 20px;
+        font-weight: 700;
+      }
 
-.feature-desc {
-  line-height: 1.4;
-  margin-bottom: 20px;
-  font-family: 'Google Sans', 'Arial', sans-serif;
-}
-.feature-desc.text-white {
-  font-size: 16px;
-}
-.feature-desc.text-black {
-  font-size: 19px;
-}
-.feature-desc.small {
-  padding-bottom: 20px;
-}
+      .feature-desc {
+        line-height: 1.4;
+        margin-bottom: 20px;
+        font-family: 'Google Sans', 'Arial', sans-serif;
+      }
+      .feature-desc.text-white {
+        font-size: 16px;
+      }
+      .feature-desc.text-black {
+        font-size: 19px;
+      }
+      .feature-desc.small {
+        padding-bottom: 20px;
+      }
 
-.feature-disclaimer {
-  padding-top: 120px;
-  font-size: 10px;
-  color: white;
-}
+      .feature-disclaimer {
+        padding-top: 120px;
+        font-size: 10px;
+        color: white;
+      }
 
-.promo-hero {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  overflow: hidden;
-}
+      .promo-hero {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        overflow: hidden;
+      }
 
-.promo-video-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+      .promo-video-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
 
-.promo-content {
-  position: absolute;
-  top: 50%;
-  left: 10%;
-  transform: translateY(-50%);
-  color: goldenrod;
-  max-width: 500px;
-}
+      .promo-content {
+        position: absolute;
+        top: 50%;
+        left: 10%;
+        transform: translateY(-50%);
+        color: goldenrod;
+        max-width: 500px;
+      }
 
-.feature-section {
-  display: flex;
-  width: 100%;
-  height: 100vh;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  position: relative;
-  align-items: center;
-  padding: 0 10%; 
-}
+      .feature-section {
+        display: flex;
+        width: 100%;
+        height: 100vh;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        position: relative;
+        align-items: center;
+        padding: 0 10%;
+      }
 
-.feature-section.align-right {
-  justify-content: flex-end;
-}
-.feature-section.align-left {
-  justify-content: flex-start;
-}
+      .feature-section.align-right {
+        justify-content: flex-end;
+      }
+      .feature-section.align-left {
+        justify-content: flex-start;
+      }
 
-.feature-content {
-  max-width: 600px; 
-}
+      .feature-content {
+        max-width: 600px;
+      }
 
-.feature-logo {
-  height: 100px;
-  width: auto;
-  margin-bottom: 1rem; 
-  margin-left: 45px;
-}
+      .feature-logo {
+        height: 100px;
+        width: auto;
+        margin-bottom: 1rem;
+        margin-left: 45px;
+      }
 
-.video-divider-section {
-  position: relative;
-  width: 100%;
-  height: 50vh; 
-}
+      .video-divider-section {
+        position: relative;
+        width: 100%;
+        height: 50vh;
+      }
 
-.video-divider-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -1;
-}
+      .video-divider-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1;
+      }
 
-.protection-section {
-  width: 100%;
-  background-color: #1c180d;
-  color: #fff;
-  text-align: center;
-  padding: 100px 2rem; 
-  font-family: 'Poppins', sans-serif;
-}
+      .protection-section {
+        width: 100%;
+        background-color: #1c180d;
+        color: #fff;
+        text-align: center;
+        padding: 100px 2rem;
+        font-family: 'Poppins', sans-serif;
+      }
 
-.protection-section h2 {
-  font-size: 3rem;
-  font-weight: 100;
-  margin-bottom: 50px;
-}
+      .protection-section h2 {
+        font-size: 3rem;
+        font-weight: 100;
+        margin-bottom: 50px;
+      }
 
-.protection-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 35px;
-  margin-top: 80px;
-  max-width: 900px; 
-  margin-left: auto;
-  margin-right: auto;
-}
+      .protection-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px;
+        margin-top: 80px;
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+      }
 
-.learn-app-section {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  background-color: #ccff00;
-  overflow: hidden;
-  text-align: center;
-  padding-top: 5rem;
-}
+      .learn-app-section {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        background-color: #ccff00;
+        overflow: hidden;
+        text-align: center;
+        padding-top: 5rem;
+      }
 
-#learn-app-phone-img {
-  width: 500px;
-  bottom: 0;
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  height: auto;
-}
+      #learn-app-phone-img {
+        width: 500px;
+        bottom: 0;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        height: auto;
+      }
 
-.learn-app-content {
-  color: #110e08;
-}
+      .learn-app-content {
+        color: #110e08;
+      }
 
-.learn-app-content h1 {
-  font-size: 52px;
-  font-weight: 400;
-  font-family: Phonic, Helvetica, system-ui, -apple-system,
-    BlinkMacSystemFont, Arial, sans-serif;
-  padding-bottom: 15px;
-}
+      .learn-app-content h1 {
+        font-size: 52px;
+        font-weight: 400;
+        font-family: Phonic, Helvetica, system-ui, -apple-system,
+          BlinkMacSystemFont, Arial, sans-serif;
+        padding-bottom: 15px;
+      }
 
-.learn-app-content p {
-  font-size: 16px;
-  font-family: Phonic, Helvetica, system-ui, -apple-system,
-    BlinkMacSystemFont, Arial, sans-serif;
-  font-weight: 400;
-  margin-bottom: 2rem; 
-}
+      .learn-app-content p {
+        font-size: 16px;
+        font-family: Phonic, Helvetica, system-ui, -apple-system,
+          BlinkMacSystemFont, Arial, sans-serif;
+        font-weight: 400;
+        margin-bottom: 2rem;
+      }
 
-.final-cta-section {
-  position: relative;
-  width: 100%;
-  height: 780px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
+      .final-cta-section {
+        position: relative;
+        width: 100%;
+        height: 780px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
 
-#final-cta-video-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -1;
-}
+      #final-cta-video-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1;
+      }
 
-.final-cta-content {
-  color: #fff;
-}
+      .final-cta-content {
+        color: #fff;
+      }
 
-.final-cta-content h1 {
-  font-size: 72px;
-  font-weight: 300;
-  letter-spacing: -1px;
-  line-height: 78px;
-  padding-bottom: 20px;
-}
+      .final-cta-content h1 {
+        font-size: 72px;
+        font-weight: 300;
+        letter-spacing: -1px;
+        line-height: 78px;
+        padding-bottom: 20px;
+      }
 
-.footer {
-  background-color: #ccff00;
-  color: #003b00;
-  padding: 2rem;
-  font-size: 0.875rem;
-}
-.footer a {
-  color: #003b00;
-  text-decoration: none;
-}
-.footer a:hover {
-  text-decoration: underline;
-}
-.footer-top {
-  display: flex;
-  justify-content: space-between;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid #003b00;
-}
-.footer-social a {
-  margin-left: 1rem;
-}
-.footer-main {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr 2fr;
-  gap: 2rem;
-  padding-top: 2rem;
-}
-.footer-col h3 {
-  font-size: 1rem;
-  margin-top: 0;
-  margin-bottom: 1rem;
-}
-.footer-col ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.footer-col li {
-  margin-bottom: 0.75rem;
-}
-.footer-legal {
-  font-size: 0.75rem;
-}
-.footer-legal p {
-  margin: 0 0 1rem 0;
-}
-.footer-legal strong {
-  display: block;
-}
-.end-text {
-  text-align: center;
-  font-size: 10rem;
-  color: #000000;
-}
+      .footer {
+        background-color: #ccff00;
+        color: #003b00;
+        padding: 2rem;
+        font-size: 0.875rem;
+      }
+      .footer a {
+        color: #003b00;
+        text-decoration: none;
+      }
+      .footer a:hover {
+        text-decoration: underline;
+      }
+      .footer-top {
+        display: flex;
+        justify-content: space-between;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid #003b00;
+      }
+      .footer-social a {
+        margin-left: 1rem;
+      }
+      .footer-main {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 2fr;
+        gap: 2rem;
+        padding-top: 2rem;
+      }
+      .footer-col h3 {
+        font-size: 1rem;
+        margin-top: 0;
+        margin-bottom: 1rem;
+      }
+      .footer-col ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .footer-col li {
+        margin-bottom: 0.75rem;
+      }
+      .footer-legal {
+        font-size: 0.75rem;
+      }
+      .footer-legal p {
+        margin: 0 0 1rem 0;
+      }
+      .footer-legal strong {
+        display: block;
+      }
+      .end-text {
+        text-align: center;
+        font-size: 10rem;
+        color: #000000;
+      }
+
+      .hamburger-menu {
+        display: none; 
+        cursor: pointer;
+        margin-left: 1rem;
+      }
+
+      .hamburger-menu .bar {
+        width: 25px;
+        height: 3px;
+        background-color: white;
+        margin: 5px 0;
+        transition: 0.4s;
+      }
+      @media (max-width: 992px) {
+
+        .nav-links {
+          display: none;
+
+          position: absolute;
+          top: 61px;
+          width: 100%;
+          background-color: #000;
+          border-bottom: 1px solid rgb(150, 150, 150);
+
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 1rem;
+          margin-left: 0; 
+        }
+
+        .nav-links .nav-select,
+        .nav-links .nav-link-item {
+          padding: 10px 0;
+          margin: 0 1rem;
+          width: calc(100% - 2rem); 
+        }
+
+        .nav-links.active {
+          display: flex; 
+        }
+
+        .hamburger-menu {
+          display: block;
+        }
+      }
     </style>
   </head>
   <body>
@@ -483,6 +582,11 @@ body::-webkit-scrollbar {
         </select>
         <button class="btn btn-login">Log in</button>
         <button class="btn btn-signup">Sign Up</button>
+      </div>
+      <div class="hamburger-menu">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
       </div>
     </header>
 
@@ -536,7 +640,7 @@ body::-webkit-scrollbar {
         <p class="feature-desc text-black">
           Start with as little as $1. Buy, sell, and transfer BTC, ETH,<br />XRP,
           SOL, DOGE, SHIB, and more.
-        </p>
+        </description><br><br>
         <button class="btn btn-dark">Learn more</button>
       </div>
     </section>
@@ -571,7 +675,7 @@ body::-webkit-scrollbar {
         </p>
       </div>
     </section>
-    
+
     <section class="protection-section">
       <h2>Robinhood Protection <br />Guarantee</h2>
       <button class="btn btn-outline-light">
@@ -636,76 +740,85 @@ body::-webkit-scrollbar {
         <button class="btn btn-primary">Get started</button>
       </div>
     </div>
-    
+
     <footer class="footer">
-        <div class="footer-top">
-            <div>
-                <a href="#">Customer Relationship Summaries</a>
-                <a href="#">FINRA's BrokerCheck</a>
-            </div>
-            <div class="footer-social">
-                <span>Follow us on</span>
-                <a href="#">X</a>
-                <a href="#">In</a>
-                <a href="#">Li</a>
-                <a href="#">Fb</a>
-                <a href="#">Yt</a>
-                <a href="#">Tk</a>
-            </div>
+      <div class="footer-top">
+        <div>
+          <a href="#">Customer Relationship Summaries</a>
+          <a href="#">FINRA's BrokerCheck</a>
+        </div>
+        <div class="footer-social">
+          <span>Follow us on</span>
+          <a href="#">X</a>
+          <a href="#">In</a>
+          <a href="#">Li</a>
+          <a href="#">Fb</a>
+          <a href="#">Yt</a>
+          <a href="#">Tk</a>
+        </div>
+      </div>
+
+      <div class="footer-main">
+        <div class="footer-col">
+          <h3>Product</h3>
+          <ul>
+            <li><a href="#">Invest</a></li>
+            <li><a href="#">Strategies</a></li>
+            <li><a href="#">Trading</a></li>
+            <li><a href="#">Retirement</a></li>
+            <li><a href="#">Gold</a></li>
+            <li><a href="#">Crypto</a></li>
+          </ul>
         </div>
 
-        <div class="footer-main">
-            <div class="footer-col">
-                <h3>Product</h3>
-                <ul>
-                    <li><a href="#">Invest</a></li>
-                    <li><a href="#">Strategies</a></li>
-                    <li><a href="#">Trading</a></li>
-                    <li><a href="#">Retirement</a></li>
-                    <li><a href="#">Gold</a></li>
-                    <li><a href="#">Crypto</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-col">
-                <h3>Company</h3>
-                <ul>
-                    <li><a href="#">About us</a></li>
-                    <li><a href="#">Blog</a></li>
-                    <li><a href="#">Partner With Us</a></li>
-                    <li><a href="#">Affiliates</a></li>
-                    <li><a href="#">Press</a></li>
-                    <li><a href="#">Careers</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-col">
-                <h3>Legal & Regulatory</h3>
-                <ul>
-                    <li><a href="#">Terms & Conditions</a></li>
-                    <li><a href="#">Disclosures</a></li>
-                    <li><a href="#">Privacy Statement</a></li>
-                    <li><a href="#">Your Privacy Choices</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-col footer-legal">
-                <h3>All investing involves risk.</h3>
-                <p>
-                    <strong>Brokerage services</strong>
-                    are offered through Robinhood Financial LLC...
-                </p>
-                <p>
-                    <strong>Portfolio Management</strong>
-                    offered through Robinhood Asset Management, LLC...
-                </p>
-                <p>
-                    <strong>Cryptocurrency services</strong>
-                    are offered through an account with Robinhood Crypto, LLC...
-                </p>
-                </div>
-            <h1 class="end-text">Robinhood</h1>
+        <div class="footer-col">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Partner With Us</a></li>
+            <li><a href="#">Affiliates</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
         </div>
+
+        <div class="footer-col">
+          <h3>Legal & Regulatory</h3>
+          <ul>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Disclosures</a></li>
+            <li><a href="#">Privacy Statement</a></li>
+            <li><a href="#">Your Privacy Choices</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-legal">
+          <h3>All investing involves risk.</h3>
+          <p>
+            <strong>Brokerage services</strong>
+            are offered through Robinhood Financial LLC...
+          </p>
+          <p>
+            <strong>Portfolio Management</strong>
+            offered through Robinhood Asset Management, LLC...
+          </p>
+          <p>
+            <strong>Cryptocurrency services</strong>
+            are offered through an account with Robinhood Crypto, LLC...
+          </p>
+        </div>
+        <h1 class="end-text">Robinhood</h1>
+      </div>
     </footer>
+
+    <script>
+      const hamburger = document.querySelector('.hamburger-menu');
+      const navLinks = document.querySelector('.nav-links');
+
+      hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+      });
+    </script>
   </body>
 </html>
